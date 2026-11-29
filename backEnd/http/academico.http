@@ -1,0 +1,166 @@
+@base = http://localhost:8080/api
+
+### GET /api/aulas
+GET {{base}}/aulas
+Authorization: Bearer {{token}}
+
+### GET /api/aulas/{id}
+GET {{base}}/aulas/{{idAula}}
+Authorization: Bearer {{token}}
+
+### GET /api/avaliacoes
+GET {{base}}/avaliacoes
+Authorization: Bearer {{token}}
+
+### GET /api/avaliacoes/{id}
+GET {{base}}/avaliacoes/{{idAvaliacao}}
+Authorization: Bearer {{token}}
+
+### GET /api/frequencias
+GET {{base}}/frequencias
+Authorization: Bearer {{token}}
+
+### GET /api/frequencias/aula/{id}
+GET {{base}}/frequencias/aula/{{idFrequencia}}
+Authorization: Bearer {{token}}
+
+### GET /api/frequencias/matricula/{id}
+GET {{base}}/frequencias/matricula/{{idFrequencia}}
+Authorization: Bearer {{token}}
+
+### GET /api/frequencias/{id}
+GET {{base}}/frequencias/{{idFrequencia}}
+Authorization: Bearer {{token}}
+
+### GET /api/registros-pedagogicos
+GET {{base}}/registros-pedagogicos
+Authorization: Bearer {{token}}
+
+### GET /api/registros-pedagogicos/{id}
+GET {{base}}/registros-pedagogicos/{{idRegistro}}
+Authorization: Bearer {{token}}
+
+### GET /api/resultados
+GET {{base}}/resultados
+Authorization: Bearer {{token}}
+
+### GET /api/resultados/{id}
+GET {{base}}/resultados/{{idResultado}}
+Authorization: Bearer {{token}}
+
+### POST /api/aulas
+POST {{base}}/aulas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idTurmaProfessor": {{idTurmaProfessor}},
+  "dataAula": "2026-02-10",
+  "numeroAula": 1
+}
+
+### POST /api/avaliacoes
+POST {{base}}/avaliacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idTurmaProfessor": {{idTurmaProfessor}},
+  "titulo": "Projeto",
+  "valorMaximo": 20,
+  "dataAvaliacao": "2026-02-12"
+}
+
+### POST /api/frequencias
+POST {{base}}/frequencias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idAula": {{idAula}},
+  "idMatricula": {{idMatricula}},
+  "statusFrequencia": "FALTA",
+  "registradoPor": {{registradoPor}}
+}
+
+### POST /api/frequencias/lote
+POST {{base}}/frequencias/lote
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+[
+  {
+    "idAula": {{idAula}},
+    "idMatricula": {{idMatricula}},
+    "statusFrequencia": "PRESENTE"
+  },
+  {
+    "idAula": {{idAula}},
+    "idMatricula": {{idMatricula}},
+    "statusFrequencia": "FALTA"
+  }
+]
+
+### POST /api/registros-pedagogicos
+POST {{base}}/registros-pedagogicos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idAluno": {{idAluno}},
+  "idProfessor": {{idProfessor}},
+  "tipoRegistro": "OBSERVACAO",
+  "descricao": "Solicitou revisão do conteúdo."
+}
+
+### POST /api/resultados
+POST {{base}}/resultados
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idAvaliacao": {{idAvaliacao}},
+  "idMatricula": {{idMatricula}},
+  "nota": 16
+}
+
+### POST /api/resultados/lote
+POST {{base}}/resultados/lote
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+[
+  {
+    "idAvaliacao": {{idAvaliacao}},
+    "idMatricula": {{idMatricula}},
+    "nota": 8
+  },
+  {
+    "idAvaliacao": {{idAvaliacao}},
+    "idMatricula": {{idMatricula}},
+    "nota": 7
+  }
+]
+
+### PUT /api/frequencias/{id}
+PUT {{base}}/frequencias/{{idFrequencia}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idAula": {{idAula}},
+  "idMatricula": {{idMatricula}},
+  "statusFrequencia": "JUSTIFICADA",
+  "justificativa": "Documento recebido"
+}
+
+### PUT /api/resultados/{id}
+PUT {{base}}/resultados/{{idResultado}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idAvaliacao": {{idAvaliacao}},
+  "idMatricula": {{idMatricula}},
+  "nota": 16
+}

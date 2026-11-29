@@ -1,0 +1,56 @@
+@base = http://localhost:8080/api
+
+### GET /api/integracoes
+GET {{base}}/integracoes
+Authorization: Bearer {{token}}
+
+### GET /api/integracoes/{id}
+GET {{base}}/integracoes/{{idIntegracao}}
+Authorization: Bearer {{token}}
+
+### GET /api/sincronizacoes
+GET {{base}}/sincronizacoes
+Authorization: Bearer {{token}}
+
+### GET /api/sincronizacoes/{id}
+GET {{base}}/sincronizacoes/{{idSincronizacao}}
+Authorization: Bearer {{token}}
+
+### PATCH /api/sincronizacoes/{id}/finalizar
+PATCH {{base}}/sincronizacoes/{{idSincronizacao}}/finalizar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "quantidadeRegistros": 3
+}
+
+### POST /api/integracoes
+POST {{base}}/integracoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nomeSistema": "Sistema de teste",
+  "tipoIntegracao": "IMPORTACAO"
+}
+
+### POST /api/sincronizacoes
+POST {{base}}/sincronizacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idIntegracao": {{idIntegracao}},
+  "tipoOperacao": "IMPORTACAO"
+}
+
+### PUT /api/integracoes/{id}
+PUT {{base}}/integracoes/{{idIntegracao}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nomeSistema": "Sistema de teste",
+  "tipoIntegracao": "IMPORTACAO"
+}

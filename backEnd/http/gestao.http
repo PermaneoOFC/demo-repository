@@ -1,0 +1,114 @@
+@base = http://localhost:8080/api
+
+### DELETE /api/instituicoes/{id}
+DELETE {{base}}/instituicoes/{{idInstituicao}}
+Authorization: Bearer {{token}}
+
+### GET /api/instituicoes
+GET {{base}}/instituicoes
+Authorization: Bearer {{token}}
+
+### GET /api/instituicoes/{id}
+GET {{base}}/instituicoes/{{idInstituicao}}
+Authorization: Bearer {{token}}
+
+### GET /api/perfis
+GET {{base}}/perfis
+Authorization: Bearer {{token}}
+
+### GET /api/status
+GET {{base}}/status
+Authorization: Bearer {{token}}
+
+### GET /api/usuarios
+GET {{base}}/usuarios
+Authorization: Bearer {{token}}
+
+### GET /api/usuarios/{id}
+GET {{base}}/usuarios/{{idUsuario}}
+Authorization: Bearer {{token}}
+
+### PATCH /api/usuarios/{id}/ativo
+PATCH {{base}}/usuarios/{{idUsuario}}/ativo
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "ativo": false
+}
+
+### PATCH /api/usuarios/{id}/perfil
+PATCH {{base}}/usuarios/{{idUsuario}}/perfil
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idPerfil": {{idPerfil}}
+}
+
+### POST /api/auth/login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "emailUsuario": "{{email}}",
+  "senha": "{{senha}}",
+  "idInstituicao": {{idInstituicao}}
+}
+
+### POST /api/instituicoes
+POST {{base}}/instituicoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nomeInstituicao": "Escola QA ed9651dfd5",
+  "cnpjInstituicao": "ed9651dfd5",
+  "emailInstituicao": "qa@example.org",
+  "telefoneInstituicao": "11900000000"
+}
+
+### POST /api/usuarios
+POST {{base}}/usuarios
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nomeUsuario": "ALUNO",
+  "emailUsuario": "{{email}}",
+  "senha": "{{senha}}",
+  "idInstituicao": {{idInstituicao}},
+  "idPerfil": {{idPerfil}}
+}
+
+### POST /api/usuarios/vinculos
+POST {{base}}/usuarios/vinculos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idUsuario": {{idUsuario}},
+  "idPerfil": {{idPerfil}}
+}
+
+### PUT /api/instituicoes/{id}
+PUT {{base}}/instituicoes/{{idInstituicao}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nomeInstituicao": "Escola QA ed9651dfd5",
+  "cnpjInstituicao": "ed9651dfd5",
+  "emailInstituicao": "qa@example.org",
+  "telefoneInstituicao": "11900000000"
+}
+
+### PUT /api/usuarios/{id}
+PUT {{base}}/usuarios/{{idUsuario}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nomeUsuario": "Estudante QA",
+  "emailUsuario": "{{email}}"
+}
