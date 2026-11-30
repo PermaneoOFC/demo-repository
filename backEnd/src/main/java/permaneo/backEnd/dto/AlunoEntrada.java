@@ -9,4 +9,5 @@ public record AlunoEntrada(
         @NotBlank @Size(max = 150) String nome,
         LocalDate dataNascimento,
         @Size(max = 150) @Email String email,
-        Boolean ativo) {}
+        Boolean ativo,
+        @Size(max = 20) String telefone) {}

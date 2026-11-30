@@ -33,6 +33,17 @@ public class Aluno {
     @Column(name = "email", length = 150)
     private String email;
 
+    @Column(name = "telefone", length = 20)
+    private String telefone;
+
+    @Lob
+    @Basic(fetch = FetchType.LAZY)
+    @Column(name = "foto", columnDefinition = "MEDIUMBLOB")
+    private byte[] foto;
+
+    @Column(name = "foto_tipo", length = 20)
+    private String fotoTipo;
+
     @Column(name = "ativo")
     private Boolean ativo = true;
 

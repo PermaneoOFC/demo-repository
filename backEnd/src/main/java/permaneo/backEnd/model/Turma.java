@@ -29,6 +29,15 @@ public class Turma {
     @Column(name = "serie", length = 50)
     private String serie;
 
+    @Column(name = "capacidade_maxima")
+    private Integer capacidadeMaxima;
+
+    @Column(name = "sala", length = 50)
+    private String sala;
+
+    @Column(name = "id_professor_responsavel")
+    private Integer idProfessorResponsavel;
+
     @Column(name = "ativa")
     private Boolean ativa = true;
 

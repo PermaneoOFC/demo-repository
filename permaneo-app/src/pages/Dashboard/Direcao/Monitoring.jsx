@@ -5,6 +5,8 @@ import { getStudentProfile } from '../../../data/studentProfiles.js';
 import { demoStudents } from '../../../data/students.js';
 import { normalizar, presencas, presencasAbreviadas, turmasDemo } from '../../../data/sala.js';
 import styles from '../Estudante/StudentArea.module.css';
+import SchoolManagement from './SchoolManagement.jsx';
+import { Plus } from 'lucide-react';
 
 const students = demoStudents.map((student) => getStudentProfile(student.key));
 const classes = [...new Set(students.map((student) => student.className))];
@@ -16,6 +18,8 @@ export default function Monitoring({ role = 'director', records = [], setRecords
   const [search, setSearch] = useState('');
   const [tab, setTab] = useState('Visão geral');
   const [date, setDate] = useState('');
+  const [managementAction, setManagementAction] = useState('');
+  if (managementAction && !isTeacher) return <div className={styles.area}><SchoolManagement initialAction={managementAction} onClose={() => setManagementAction('')} /></div>;
   const visible = students.filter((student) =>
     (!className || student.className === className) && normalizar(student.name).includes(normalizar(search))
   );
@@ -39,6 +43,10 @@ export default function Monitoring({ role = 'director', records = [], setRecords
     <header className={styles.intro}>
       <h1>{isTeacher ? 'Acompanhamento das turmas' : 'Acompanhamento escolar'}</h1>
       <p>{isTeacher ? 'Acompanhe a frequência dos estudantes e registre encaminhamentos pedagógicos.' : 'Consulte a frequência e organize os próximos passos de apoio.'}</p>
+      {!isTeacher && <div className={styles.controls} aria-label="Cadastros institucionais">
+        <button type="button" className={styles.primary} onClick={() => setManagementAction('student')}><Plus size={17} aria-hidden="true" /> Adicionar aluno</button>
+        <button type="button" className={styles.secondary} onClick={() => setManagementAction('class')}><Plus size={17} aria-hidden="true" /> Adicionar turma</button>
+      </div>}
     </header>
     <div className={styles.filters}>
       <label>Turma<select value={className} onChange={(event) => { setClassName(event.target.value); setDate(''); }}>

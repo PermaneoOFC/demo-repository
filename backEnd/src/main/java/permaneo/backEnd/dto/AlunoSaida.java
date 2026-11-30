@@ -11,7 +11,8 @@ public record AlunoSaida(
         String nome,
         LocalDate dataNascimento,
         String email,
-        Boolean ativo) {
+        Boolean ativo,
+        String telefone) {
     public static AlunoSaida de(Aluno registro) {
         return new AlunoSaida(
                 registro.getIdAluno(),
@@ -21,6 +22,7 @@ public record AlunoSaida(
                 registro.getNome(),
                 registro.getDataNascimento(),
                 registro.getEmail(),
-                registro.getAtivo());
+                registro.getAtivo(),
+                registro.getTelefone());
     }
 }

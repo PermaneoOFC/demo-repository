@@ -8,7 +8,7 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @Entity
-@Table(name = "matricula", uniqueConstraints = {@UniqueConstraint(name = "uq_aluno_turma", columnNames = {"id_aluno", "id_turma"})})
+@Table(name = "matricula")
 public class Matricula {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

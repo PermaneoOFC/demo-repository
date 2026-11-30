@@ -36,4 +36,14 @@ public class MatriculaController {
     public MatriculaSaida atualizar(@PathVariable Integer id, @Valid @RequestBody MatriculaEntrada dados) {
         return service.atualizar(id, dados);
     }
+
+    @PostMapping("/{id}/transferencias")
+    public MatriculaSaida transferir(@PathVariable Integer id, @Valid @RequestBody Transferencia dados) {
+        return service.transferir(id, dados.idTurma());
+    }
+
+    @PatchMapping("/{id}/inativar")
+    public MatriculaSaida inativar(@PathVariable Integer id) { return service.inativar(id); }
+
+    public record Transferencia(@jakarta.validation.constraints.NotNull @jakarta.validation.constraints.Positive Integer idTurma) {}
 }

@@ -43,15 +43,21 @@ public class TurmaService {
     public void excluir(int id) {
         Sessao.gestao();
         var registro = consulta.exigir(Recurso.TURMA, Turma.class, id);
-        repository.delete(registro);
-        repository.flush();
+        registro.setAtiva(false);
+        repository.saveAndFlush(registro);
     }
 
     private TurmaSaida gravar(Turma registro, TurmaEntrada dados) {
+        if (dados.idProfessorResponsavel() != null) {
+            consulta.exigir(Recurso.PROFESSOR, Professor.class, dados.idProfessorResponsavel());
+        }
         registro.setNomeTurma(dados.nomeTurma());
         registro.setAnoLetivo(dados.anoLetivo());
         registro.setTurno(dados.turno());
         registro.setSerie(dados.serie());
+        registro.setCapacidadeMaxima(dados.capacidadeMaxima());
+        registro.setSala(dados.sala());
+        registro.setIdProfessorResponsavel(dados.idProfessorResponsavel());
         registro.setAtiva(Objects.requireNonNullElse(dados.ativa(), true));
         repository.saveAndFlush(registro);
         return TurmaSaida.de(registro);
