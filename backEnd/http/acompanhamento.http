@@ -1,0 +1,182 @@
+@base = http://localhost:8080/api
+
+### GET /api/acompanhamentos
+GET {{base}}/acompanhamentos
+Authorization: Bearer {{token}}
+
+### GET /api/acompanhamentos/aluno/{idAluno}
+GET {{base}}/acompanhamentos/aluno/{{idAluno}}
+Authorization: Bearer {{token}}
+
+### GET /api/acompanhamentos/{id}
+GET {{base}}/acompanhamentos/{{idAcompanhamento}}
+Authorization: Bearer {{token}}
+
+### GET /api/acompanhamentos/{id}/intervencoes
+GET {{base}}/acompanhamentos/{{idAcompanhamento}}/intervencoes
+Authorization: Bearer {{token}}
+
+### GET /api/alertas
+GET {{base}}/alertas
+Authorization: Bearer {{token}}
+
+### GET /api/alertas/{id}
+GET {{base}}/alertas/{{idAlerta}}
+Authorization: Bearer {{token}}
+
+### GET /api/configuracoes-frequencia
+GET {{base}}/configuracoes-frequencia
+Authorization: Bearer {{token}}
+
+### GET /api/configuracoes-frequencia/{id}
+GET {{base}}/configuracoes-frequencia/{{idConfiguracao}}
+Authorization: Bearer {{token}}
+
+### GET /api/notificacoes
+GET {{base}}/notificacoes
+Authorization: Bearer {{token}}
+
+### GET /api/notificacoes/fila
+GET {{base}}/notificacoes/fila
+Authorization: Bearer {{token}}
+
+### GET /api/notificacoes/{id}
+GET {{base}}/notificacoes/{{idAlertaDestinatario}}
+Authorization: Bearer {{token}}
+
+### GET /api/regras-alerta
+GET {{base}}/regras-alerta
+Authorization: Bearer {{token}}
+
+### GET /api/regras-alerta/{id}
+GET {{base}}/regras-alerta/{{idRegra}}
+Authorization: Bearer {{token}}
+
+### PATCH /api/acompanhamentos/{id}
+PATCH {{base}}/acompanhamentos/{{idAcompanhamento}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "EM_ANDAMENTO",
+  "prioridade": "ALTA"
+}
+
+### PATCH /api/acompanhamentos/{id}/encerrar
+PATCH {{base}}/acompanhamentos/{{idAcompanhamento}}/encerrar
+Authorization: Bearer {{token}}
+
+### PATCH /api/alertas/{id}/acompanhamento
+PATCH {{base}}/alertas/{{idAlerta}}/acompanhamento
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idAcompanhamento": {{idAcompanhamento}}
+}
+
+### PATCH /api/alertas/{id}/resolver
+PATCH {{base}}/alertas/{{idAlerta}}/resolver
+Authorization: Bearer {{token}}
+
+### PATCH /api/notificacoes/{id}/entrega
+PATCH {{base}}/notificacoes/{{idAlertaDestinatario}}/entrega
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "sucesso": false,
+  "mensagemErro": "Retorno de falha da fixture"
+}
+
+### PATCH /api/notificacoes/{id}/visualizar
+PATCH {{base}}/notificacoes/{{idAlertaDestinatario}}/visualizar
+Authorization: Bearer {{token}}
+
+### POST /api/acompanhamentos
+POST {{base}}/acompanhamentos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idAluno": {{idAluno}},
+  "idResponsavel": {{idResponsavel}},
+  "titulo": "Apoio escolar",
+  "descricao": "Retomar contato.",
+  "prioridade": "BAIXA",
+  "dataInicio": "2026-02-12"
+}
+
+### POST /api/acompanhamentos/{id}/intervencoes
+POST {{base}}/acompanhamentos/{{idAcompanhamento}}/intervencoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "descricao": "Combinada revisão com a turma."
+}
+
+### POST /api/alertas/reprocessar
+POST {{base}}/alertas/reprocessar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idAluno": {{idAluno}},
+  "inicio": "2026-01-01",
+  "fim": "2026-12-31"
+}
+
+### POST /api/configuracoes-frequencia
+POST {{base}}/configuracoes-frequencia
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "limitePercentual": 25,
+  "aulasMinimas": 2,
+  "considerarJustificadas": false
+}
+
+### POST /api/regras-alerta
+POST {{base}}/regras-alerta
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "percentualFaltas": 20,
+  "nivelAlerta": "ACOMPANHAR",
+  "prioridade": "MEDIA",
+  "acaoRecomendada": "Conversar com o estudante.",
+  "notificarAluno": true,
+  "notificarResponsavel": true,
+  "notificarCoordenacao": true,
+  "exigeAvaliacaoInstitucional": true
+}
+
+### PUT /api/configuracoes-frequencia/{id}
+PUT {{base}}/configuracoes-frequencia/{{idConfiguracao}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "limitePercentual": 25,
+  "aulasMinimas": 2,
+  "considerarJustificadas": false
+}
+
+### PUT /api/regras-alerta/{id}
+PUT {{base}}/regras-alerta/{{idRegra}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "percentualFaltas": 20,
+  "nivelAlerta": "ACOMPANHAR",
+  "prioridade": "MEDIA",
+  "acaoRecomendada": "Conversar com o estudante.",
+  "notificarAluno": true,
+  "notificarResponsavel": true,
+  "notificarCoordenacao": true,
+  "exigeAvaliacaoInstitucional": true
+}

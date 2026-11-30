@@ -1,0 +1,5 @@
+@base = http://localhost:8080/api
+
+### Consultar com JWT
+GET {{base}}/usuarios
+Authorization: Bearer {{token}}

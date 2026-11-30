@@ -1,0 +1,21 @@
+@base = http://localhost:8080/api
+
+### GET /api/dashboard/direcao
+GET {{base}}/dashboard/direcao
+Authorization: Bearer {{token}}
+
+### GET /api/dashboard/professor
+GET {{base}}/dashboard/professor
+Authorization: Bearer {{token}}
+
+### GET /api/portal/estudante
+GET {{base}}/portal/estudante
+Authorization: Bearer {{token}}
+
+### GET /api/relatorios/desempenho
+GET {{base}}/relatorios/desempenho
+Authorization: Bearer {{token}}
+
+### GET /api/relatorios/frequencia
+GET {{base}}/relatorios/frequencia
+Authorization: Bearer {{token}}
