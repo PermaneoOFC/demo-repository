@@ -1,0 +1,234 @@
+@base = http://localhost:8080/api
+
+### DELETE /api/disciplinas/{id}
+DELETE {{base}}/disciplinas/{{idDisciplina}}
+Authorization: Bearer {{token}}
+
+### DELETE /api/turmas/{id}
+DELETE {{base}}/turmas/{{idTurma}}
+Authorization: Bearer {{token}}
+
+### GET /api/alunos
+GET {{base}}/alunos
+Authorization: Bearer {{token}}
+
+### GET /api/alunos-responsaveis
+GET {{base}}/alunos-responsaveis
+Authorization: Bearer {{token}}
+
+### GET /api/alunos-responsaveis/{id}
+GET {{base}}/alunos-responsaveis/{{idAlunoResponsavel}}
+Authorization: Bearer {{token}}
+
+### GET /api/alunos/{id}
+GET {{base}}/alunos/{{idAluno}}
+Authorization: Bearer {{token}}
+
+### GET /api/atribuicoes
+GET {{base}}/atribuicoes
+Authorization: Bearer {{token}}
+
+### GET /api/atribuicoes/{id}
+GET {{base}}/atribuicoes/{{idTurmaProfessor}}
+Authorization: Bearer {{token}}
+
+### GET /api/disciplinas
+GET {{base}}/disciplinas
+Authorization: Bearer {{token}}
+
+### GET /api/disciplinas/{id}
+GET {{base}}/disciplinas/{{idDisciplina}}
+Authorization: Bearer {{token}}
+
+### GET /api/matriculas
+GET {{base}}/matriculas
+Authorization: Bearer {{token}}
+
+### GET /api/matriculas/{id}
+GET {{base}}/matriculas/{{idMatricula}}
+Authorization: Bearer {{token}}
+
+### GET /api/professores
+GET {{base}}/professores
+Authorization: Bearer {{token}}
+
+### GET /api/professores/{id}
+GET {{base}}/professores/{{idProfessor}}
+Authorization: Bearer {{token}}
+
+### GET /api/responsaveis
+GET {{base}}/responsaveis
+Authorization: Bearer {{token}}
+
+### GET /api/responsaveis/{id}
+GET {{base}}/responsaveis/{{idResponsavel}}
+Authorization: Bearer {{token}}
+
+### GET /api/turmas
+GET {{base}}/turmas
+Authorization: Bearer {{token}}
+
+### GET /api/turmas/{id}
+GET {{base}}/turmas/{{idTurma}}
+Authorization: Bearer {{token}}
+
+### GET /api/turmas/{id}/carometro
+GET {{base}}/turmas/{{idTurma}}/carometro
+Authorization: Bearer {{token}}
+
+### POST /api/alunos
+POST {{base}}/alunos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Estudante QA",
+  "codigoExterno": "A1",
+  "idUsuario": {{idUsuario}}
+}
+
+### POST /api/alunos-responsaveis
+POST {{base}}/alunos-responsaveis
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idAluno": {{idAluno}},
+  "idResponsavel": {{idResponsavel}},
+  "parentesco": "Mãe",
+  "recebeNotificacao": true
+}
+
+### POST /api/atribuicoes
+POST {{base}}/atribuicoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idProfessor": {{idProfessor}},
+  "idTurma": {{idTurma}},
+  "idDisciplina": {{idDisciplina}}
+}
+
+### POST /api/disciplinas
+POST {{base}}/disciplinas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nomeDisciplina": "Matemática"
+}
+
+### POST /api/matriculas
+POST {{base}}/matriculas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idAluno": {{idAluno}},
+  "idTurma": {{idTurma}},
+  "dataMatricula": "2026-01-10"
+}
+
+### POST /api/professores
+POST {{base}}/professores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Docente QA",
+  "idUsuario": {{idUsuario}}
+}
+
+### POST /api/responsaveis
+POST {{base}}/responsaveis
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Familiar QA",
+  "email": "familiar@example.org"
+}
+
+### POST /api/turmas
+POST {{base}}/turmas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nomeTurma": "Turma QA",
+  "anoLetivo": 2026
+}
+
+### PUT /api/alunos-responsaveis/{id}
+PUT {{base}}/alunos-responsaveis/{{idAlunoResponsavel}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idAluno": {{idAluno}},
+  "idResponsavel": {{idResponsavel}},
+  "parentesco": "Mãe",
+  "recebeNotificacao": true
+}
+
+### PUT /api/alunos/{id}
+PUT {{base}}/alunos/{{idAluno}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Estudante QA",
+  "codigoExterno": "A1",
+  "idUsuario": {{idUsuario}}
+}
+
+### PUT /api/disciplinas/{id}
+PUT {{base}}/disciplinas/{{idDisciplina}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nomeDisciplina": "Matemática"
+}
+
+### PUT /api/matriculas/{id}
+PUT {{base}}/matriculas/{{idMatricula}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idAluno": {{idAluno}},
+  "idTurma": {{idTurma}},
+  "dataMatricula": "2026-01-10"
+}
+
+### PUT /api/professores/{id}
+PUT {{base}}/professores/{{idProfessor}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Docente QA",
+  "idUsuario": {{idUsuario}}
+}
+
+### PUT /api/responsaveis/{id}
+PUT {{base}}/responsaveis/{{idResponsavel}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Familiar QA",
+  "email": "familiar@example.org"
+}
+
+### PUT /api/turmas/{id}
+PUT {{base}}/turmas/{{idTurma}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nomeTurma": "Turma QA",
+  "anoLetivo": 2026
+}

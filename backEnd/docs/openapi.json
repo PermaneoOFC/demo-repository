@@ -1,0 +1,5290 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Permaneo",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "security": [
+    {
+      "jwt": []
+    }
+  ],
+  "paths": {
+    "/api/usuarios/{id}": {
+      "get": {
+        "tags": [
+          "gestao-usuarios-controller"
+        ],
+        "operationId": "usuario",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "gestao-usuarios-controller"
+        ],
+        "operationId": "atualizar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Conta"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/turmas/{id}": {
+      "get": {
+        "tags": [
+          "turma-controller"
+        ],
+        "operationId": "buscar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TurmaSaida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "turma-controller"
+        ],
+        "operationId": "atualizar_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurmaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TurmaSaida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "turma-controller"
+        ],
+        "operationId": "excluir",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/resultados/{id}": {
+      "get": {
+        "tags": [
+          "resultado-avaliacao-controller"
+        ],
+        "operationId": "buscar_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultadoAvaliacaoSaida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "resultado-avaliacao-controller"
+        ],
+        "operationId": "atualizar_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResultadoAvaliacaoEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultadoAvaliacaoSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/responsaveis/{id}": {
+      "get": {
+        "tags": [
+          "responsavel-controller"
+        ],
+        "operationId": "buscar_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsavelSaida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "responsavel-controller"
+        ],
+        "operationId": "atualizar_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResponsavelEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsavelSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/regras-alerta/{id}": {
+      "get": {
+        "tags": [
+          "regra-alerta-frequencia-controller"
+        ],
+        "operationId": "buscar_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegraAlertaFrequenciaSaida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "regra-alerta-frequencia-controller"
+        ],
+        "operationId": "atualizar_4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegraAlertaFrequenciaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegraAlertaFrequenciaSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/professores/{id}": {
+      "get": {
+        "tags": [
+          "professor-controller"
+        ],
+        "operationId": "buscar_4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfessorSaida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "professor-controller"
+        ],
+        "operationId": "atualizar_5",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfessorEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfessorSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/matriculas/{id}": {
+      "get": {
+        "tags": [
+          "matricula-controller"
+        ],
+        "operationId": "buscar_5",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatriculaSaida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "matricula-controller"
+        ],
+        "operationId": "atualizar_6",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatriculaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatriculaSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integracoes/{id}": {
+      "get": {
+        "tags": [
+          "integracao-controller"
+        ],
+        "operationId": "buscar_6",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntegracaoSaida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "integracao-controller"
+        ],
+        "operationId": "atualizar_7",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntegracaoEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntegracaoSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/instituicoes/{id}": {
+      "get": {
+        "tags": [
+          "instituicao-controller"
+        ],
+        "operationId": "buscarPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Instituicao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "instituicao-controller"
+        ],
+        "operationId": "atualizar_8",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstituicaoEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Instituicao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "instituicao-controller"
+        ],
+        "operationId": "excluir_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/frequencias/{id}": {
+      "get": {
+        "tags": [
+          "frequencia-controller"
+        ],
+        "operationId": "buscar_7",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/FrequenciaSaida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "frequencia-controller"
+        ],
+        "operationId": "atualizar_9",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FrequenciaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/FrequenciaSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/disciplinas/{id}": {
+      "get": {
+        "tags": [
+          "disciplina-controller"
+        ],
+        "operationId": "buscar_8",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisciplinaSaida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "disciplina-controller"
+        ],
+        "operationId": "atualizar_10",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DisciplinaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisciplinaSaida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "disciplina-controller"
+        ],
+        "operationId": "excluir_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/configuracoes-frequencia/{id}": {
+      "get": {
+        "tags": [
+          "configuracao-frequencia-controller"
+        ],
+        "operationId": "buscar_9",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfiguracaoFrequenciaSaida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "configuracao-frequencia-controller"
+        ],
+        "operationId": "atualizar_11",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfiguracaoFrequenciaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfiguracaoFrequenciaSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/alunos/{id}": {
+      "get": {
+        "tags": [
+          "aluno-controller"
+        ],
+        "operationId": "buscar_10",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlunoSaida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "aluno-controller"
+        ],
+        "operationId": "atualizar_12",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlunoEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlunoSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/alunos-responsaveis/{id}": {
+      "get": {
+        "tags": [
+          "aluno-responsavel-controller"
+        ],
+        "operationId": "buscar_11",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlunoResponsavelSaida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "aluno-responsavel-controller"
+        ],
+        "operationId": "atualizar_13",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlunoResponsavelEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlunoResponsavelSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/usuarios": {
+      "get": {
+        "tags": [
+          "gestao-usuarios-controller"
+        ],
+        "operationId": "usuarios",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "usuario-controller"
+        ],
+        "operationId": "cadastrar",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CadastroUsuarioDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioRespostaDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/usuarios/vinculos": {
+      "post": {
+        "tags": [
+          "gestao-usuarios-controller"
+        ],
+        "operationId": "vincular",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Vinculo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/turmas": {
+      "get": {
+        "tags": [
+          "turma-controller"
+        ],
+        "operationId": "listar",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TurmaSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "turma-controller"
+        ],
+        "operationId": "criar",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurmaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TurmaSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sincronizacoes": {
+      "get": {
+        "tags": [
+          "sincronizacao-controller"
+        ],
+        "operationId": "listar_1",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SincronizacaoSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "sincronizacao-controller"
+        ],
+        "operationId": "criar_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SincronizacaoEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SincronizacaoSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/resultados": {
+      "get": {
+        "tags": [
+          "resultado-avaliacao-controller"
+        ],
+        "operationId": "listar_2",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ResultadoAvaliacaoSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "resultado-avaliacao-controller"
+        ],
+        "operationId": "criar_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResultadoAvaliacaoEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultadoAvaliacaoSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/resultados/lote": {
+      "post": {
+        "tags": [
+          "resultado-avaliacao-controller"
+        ],
+        "operationId": "lote",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResultadoAvaliacaoEntrada"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ResultadoAvaliacaoSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/responsaveis": {
+      "get": {
+        "tags": [
+          "responsavel-controller"
+        ],
+        "operationId": "listar_3",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ResponsavelSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "responsavel-controller"
+        ],
+        "operationId": "criar_3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResponsavelEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsavelSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/regras-alerta": {
+      "get": {
+        "tags": [
+          "regra-alerta-frequencia-controller"
+        ],
+        "operationId": "listar_4",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RegraAlertaFrequenciaSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "regra-alerta-frequencia-controller"
+        ],
+        "operationId": "criar_4",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegraAlertaFrequenciaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegraAlertaFrequenciaSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/registros-pedagogicos": {
+      "get": {
+        "tags": [
+          "registro-pedagogico-controller"
+        ],
+        "operationId": "listar_5",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RegistroPedagogicoSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "registro-pedagogico-controller"
+        ],
+        "operationId": "criar_5",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistroPedagogicoEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistroPedagogicoSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/professores": {
+      "get": {
+        "tags": [
+          "professor-controller"
+        ],
+        "operationId": "listar_6",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProfessorSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "professor-controller"
+        ],
+        "operationId": "criar_6",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfessorEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfessorSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/matriculas": {
+      "get": {
+        "tags": [
+          "matricula-controller"
+        ],
+        "operationId": "listar_7",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MatriculaSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "matricula-controller"
+        ],
+        "operationId": "criar_7",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatriculaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatriculaSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integracoes": {
+      "get": {
+        "tags": [
+          "integracao-controller"
+        ],
+        "operationId": "listar_8",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/IntegracaoSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "integracao-controller"
+        ],
+        "operationId": "criar_8",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntegracaoEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntegracaoSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/instituicoes": {
+      "get": {
+        "tags": [
+          "instituicao-controller"
+        ],
+        "operationId": "listarTodas",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Instituicao"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "instituicao-controller"
+        ],
+        "operationId": "cadastrar_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstituicaoEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Instituicao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/frequencias": {
+      "get": {
+        "tags": [
+          "frequencia-controller"
+        ],
+        "operationId": "listar_9",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FrequenciaSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "frequencia-controller"
+        ],
+        "operationId": "criar_9",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FrequenciaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/FrequenciaSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/frequencias/lote": {
+      "post": {
+        "tags": [
+          "frequencia-controller"
+        ],
+        "operationId": "lote_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/FrequenciaEntrada"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FrequenciaSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/disciplinas": {
+      "get": {
+        "tags": [
+          "disciplina-controller"
+        ],
+        "operationId": "listar_10",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DisciplinaSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "disciplina-controller"
+        ],
+        "operationId": "criar_10",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DisciplinaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisciplinaSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/configuracoes-frequencia": {
+      "get": {
+        "tags": [
+          "configuracao-frequencia-controller"
+        ],
+        "operationId": "listar_11",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ConfiguracaoFrequenciaSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "configuracao-frequencia-controller"
+        ],
+        "operationId": "criar_11",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfiguracaoFrequenciaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfiguracaoFrequenciaSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/avaliacoes": {
+      "get": {
+        "tags": [
+          "avaliacao-controller"
+        ],
+        "operationId": "listar_12",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AvaliacaoSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "avaliacao-controller"
+        ],
+        "operationId": "criar_12",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvaliacaoEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvaliacaoSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "auth-controller"
+        ],
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginRespostaDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/aulas": {
+      "get": {
+        "tags": [
+          "aula-controller"
+        ],
+        "operationId": "listar_13",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AulaSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "aula-controller"
+        ],
+        "operationId": "criar_13",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AulaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AulaSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/atribuicoes": {
+      "get": {
+        "tags": [
+          "turma-professor-controller"
+        ],
+        "operationId": "listar_14",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TurmaProfessorSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "turma-professor-controller"
+        ],
+        "operationId": "criar_14",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurmaProfessorEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TurmaProfessorSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/alunos": {
+      "get": {
+        "tags": [
+          "aluno-controller"
+        ],
+        "operationId": "listar_15",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlunoSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "aluno-controller"
+        ],
+        "operationId": "criar_15",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlunoEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlunoSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/alunos-responsaveis": {
+      "get": {
+        "tags": [
+          "aluno-responsavel-controller"
+        ],
+        "operationId": "listar_16",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlunoResponsavelSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "aluno-responsavel-controller"
+        ],
+        "operationId": "criar_16",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlunoResponsavelEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlunoResponsavelSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/alertas/reprocessar": {
+      "post": {
+        "tags": [
+          "operacoes-controller"
+        ],
+        "operationId": "reprocessar",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Periodo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/acompanhamentos": {
+      "get": {
+        "tags": [
+          "acompanhamento-controller"
+        ],
+        "operationId": "listar_17",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AcompanhamentoRespostaDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "acompanhamento-controller"
+        ],
+        "operationId": "cadastrar_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CadastroAcompanhamentoDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcompanhamentoRespostaDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/acompanhamentos/{id}/intervencoes": {
+      "get": {
+        "tags": [
+          "operacoes-controller"
+        ],
+        "operationId": "historico",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "operacoes-controller"
+        ],
+        "operationId": "intervir",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Intervencao"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/usuarios/{id}/perfil": {
+      "patch": {
+        "tags": [
+          "gestao-usuarios-controller"
+        ],
+        "operationId": "perfil",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PerfilUsuario"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/usuarios/{id}/ativo": {
+      "patch": {
+        "tags": [
+          "gestao-usuarios-controller"
+        ],
+        "operationId": "ativar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ativacao"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/sincronizacoes/{id}/finalizar": {
+      "patch": {
+        "tags": [
+          "operacoes-controller"
+        ],
+        "operationId": "finalizar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Finalizacao"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/notificacoes/{id}/visualizar": {
+      "patch": {
+        "tags": [
+          "operacoes-controller"
+        ],
+        "operationId": "visualizar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/notificacoes/{id}/entrega": {
+      "patch": {
+        "tags": [
+          "operacoes-controller"
+        ],
+        "operationId": "entrega",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Entrega"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/alertas/{id}/resolver": {
+      "patch": {
+        "tags": [
+          "operacoes-controller"
+        ],
+        "operationId": "resolver",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/alertas/{id}/acompanhamento": {
+      "patch": {
+        "tags": [
+          "operacoes-controller"
+        ],
+        "operationId": "vincular_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Titular"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/acompanhamentos/{id}": {
+      "get": {
+        "tags": [
+          "acompanhamento-controller"
+        ],
+        "operationId": "buscarPorId_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcompanhamentoRespostaDTO"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "operacoes-controller"
+        ],
+        "operationId": "andamento",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Andamento"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/acompanhamentos/{id}/encerrar": {
+      "patch": {
+        "tags": [
+          "acompanhamento-controller"
+        ],
+        "operationId": "encerrar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcompanhamentoRespostaDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/turmas/{id}/carometro": {
+      "get": {
+        "tags": [
+          "relatorios-controller"
+        ],
+        "operationId": "carometro",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/status": {
+      "get": {
+        "tags": [
+          "status-controller"
+        ],
+        "operationId": "verificarStatus",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sincronizacoes/{id}": {
+      "get": {
+        "tags": [
+          "sincronizacao-controller"
+        ],
+        "operationId": "buscar_12",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SincronizacaoSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/relatorios/frequencia": {
+      "get": {
+        "tags": [
+          "relatorios-controller"
+        ],
+        "operationId": "frequencia",
+        "parameters": [
+          {
+            "name": "idAluno",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "idTurma",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "idDisciplina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "inicio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "fim",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/relatorios/desempenho": {
+      "get": {
+        "tags": [
+          "relatorios-controller"
+        ],
+        "operationId": "medias",
+        "parameters": [
+          {
+            "name": "idAluno",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "idTurma",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "idDisciplina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/registros-pedagogicos/{id}": {
+      "get": {
+        "tags": [
+          "registro-pedagogico-controller"
+        ],
+        "operationId": "buscar_13",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistroPedagogicoSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/portal/estudante": {
+      "get": {
+        "tags": [
+          "relatorios-controller"
+        ],
+        "operationId": "estudante",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/perfis": {
+      "get": {
+        "tags": [
+          "gestao-usuarios-controller"
+        ],
+        "operationId": "perfis",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Perfil"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notificacoes": {
+      "get": {
+        "tags": [
+          "alerta-destinatario-controller"
+        ],
+        "operationId": "listar_18",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlertaDestinatarioSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notificacoes/{id}": {
+      "get": {
+        "tags": [
+          "alerta-destinatario-controller"
+        ],
+        "operationId": "buscar_14",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertaDestinatarioSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notificacoes/fila": {
+      "get": {
+        "tags": [
+          "operacoes-controller"
+        ],
+        "operationId": "fila",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "PENDENTE"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/frequencias/matricula/{id}": {
+      "get": {
+        "tags": [
+          "frequencia-controller"
+        ],
+        "operationId": "porMatricula",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FrequenciaSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/frequencias/aula/{id}": {
+      "get": {
+        "tags": [
+          "frequencia-controller"
+        ],
+        "operationId": "porAula",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FrequenciaSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/professor": {
+      "get": {
+        "tags": [
+          "relatorios-controller"
+        ],
+        "operationId": "professor",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/direcao": {
+      "get": {
+        "tags": [
+          "relatorios-controller"
+        ],
+        "operationId": "direcao",
+        "parameters": [
+          {
+            "name": "inicio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "fim",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/avaliacoes/{id}": {
+      "get": {
+        "tags": [
+          "avaliacao-controller"
+        ],
+        "operationId": "buscar_15",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvaliacaoSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/aulas/{id}": {
+      "get": {
+        "tags": [
+          "aula-controller"
+        ],
+        "operationId": "buscar_16",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AulaSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/atribuicoes/{id}": {
+      "get": {
+        "tags": [
+          "turma-professor-controller"
+        ],
+        "operationId": "buscar_17",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TurmaProfessorSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/alertas": {
+      "get": {
+        "tags": [
+          "alerta-controller"
+        ],
+        "operationId": "listar_19",
+        "parameters": [
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlertaSaida"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/alertas/{id}": {
+      "get": {
+        "tags": [
+          "alerta-controller"
+        ],
+        "operationId": "buscar_18",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertaSaida"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/acompanhamentos/aluno/{idAluno}": {
+      "get": {
+        "tags": [
+          "acompanhamento-controller"
+        ],
+        "operationId": "listarPorAluno",
+        "parameters": [
+          {
+            "name": "idAluno",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "filtros",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AcompanhamentoRespostaDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Conta": {
+        "type": "object",
+        "properties": {
+          "nomeUsuario": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 0
+          },
+          "emailUsuario": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 150,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "emailUsuario",
+          "nomeUsuario"
+        ]
+      },
+      "TurmaEntrada": {
+        "type": "object",
+        "properties": {
+          "nomeTurma": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "anoLetivo": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 2155,
+            "minimum": 1901
+          },
+          "turno": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 0
+          },
+          "serie": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "ativa": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "anoLetivo",
+          "nomeTurma"
+        ]
+      },
+      "TurmaSaida": {
+        "type": "object",
+        "properties": {
+          "idTurma": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomeTurma": {
+            "type": "string"
+          },
+          "anoLetivo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "turno": {
+            "type": "string"
+          },
+          "serie": {
+            "type": "string"
+          },
+          "ativa": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ResultadoAvaliacaoEntrada": {
+        "type": "object",
+        "properties": {
+          "idAvaliacao": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "idMatricula": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "nota": {
+            "type": "number",
+            "minimum": 0
+          },
+          "observacao": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "idAvaliacao",
+          "idMatricula",
+          "nota"
+        ]
+      },
+      "ResultadoAvaliacaoSaida": {
+        "type": "object",
+        "properties": {
+          "idResultado": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idAvaliacao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idMatricula": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nota": {
+            "type": "number"
+          },
+          "observacao": {
+            "type": "string"
+          }
+        }
+      },
+      "ResponsavelEntrada": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 0
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 150,
+            "minLength": 0
+          },
+          "telefone": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 0
+          },
+          "ativo": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "nome"
+        ]
+      },
+      "ResponsavelSaida": {
+        "type": "object",
+        "properties": {
+          "idResponsavel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "telefone": {
+            "type": "string"
+          },
+          "ativo": {
+            "type": "boolean"
+          }
+        }
+      },
+      "RegraAlertaFrequenciaEntrada": {
+        "type": "object",
+        "properties": {
+          "percentualFaltas": {
+            "type": "number",
+            "maximum": 100,
+            "minimum": 0
+          },
+          "nivelAlerta": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 0
+          },
+          "prioridade": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 0,
+            "pattern": "BAIXA|NORMAL|MEDIA|ALTA|CRITICA"
+          },
+          "notificarAluno": {
+            "type": "boolean"
+          },
+          "notificarResponsavel": {
+            "type": "boolean"
+          },
+          "notificarCoordenacao": {
+            "type": "boolean"
+          },
+          "exigeAvaliacaoInstitucional": {
+            "type": "boolean"
+          },
+          "acaoRecomendada": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 0
+          },
+          "ativa": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "acaoRecomendada",
+          "nivelAlerta",
+          "percentualFaltas",
+          "prioridade"
+        ]
+      },
+      "RegraAlertaFrequenciaSaida": {
+        "type": "object",
+        "properties": {
+          "idRegra": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "percentualFaltas": {
+            "type": "number"
+          },
+          "nivelAlerta": {
+            "type": "string"
+          },
+          "prioridade": {
+            "type": "string"
+          },
+          "notificarAluno": {
+            "type": "boolean"
+          },
+          "notificarResponsavel": {
+            "type": "boolean"
+          },
+          "notificarCoordenacao": {
+            "type": "boolean"
+          },
+          "exigeAvaliacaoInstitucional": {
+            "type": "boolean"
+          },
+          "acaoRecomendada": {
+            "type": "string"
+          },
+          "ativa": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ProfessorEntrada": {
+        "type": "object",
+        "properties": {
+          "idUsuario": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "codigoExterno": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "nome": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 0
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 150,
+            "minLength": 0
+          },
+          "especialidade": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "ativo": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "nome"
+        ]
+      },
+      "ProfessorSaida": {
+        "type": "object",
+        "properties": {
+          "idProfessor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idUsuario": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "codigoExterno": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "especialidade": {
+            "type": "string"
+          },
+          "ativo": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MatriculaEntrada": {
+        "type": "object",
+        "properties": {
+          "idAluno": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "idTurma": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "dataMatricula": {
+            "type": "string",
+            "format": "date"
+          },
+          "statusMatricula": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 0,
+            "pattern": "ATIVA|INATIVA|TRANSFERIDA|CONCLUIDA|CANCELADA"
+          }
+        },
+        "required": [
+          "dataMatricula",
+          "idAluno",
+          "idTurma"
+        ]
+      },
+      "MatriculaSaida": {
+        "type": "object",
+        "properties": {
+          "idMatricula": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idAluno": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idTurma": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dataMatricula": {
+            "type": "string",
+            "format": "date"
+          },
+          "statusMatricula": {
+            "type": "string"
+          }
+        }
+      },
+      "IntegracaoEntrada": {
+        "type": "object",
+        "properties": {
+          "nomeSistema": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 0
+          },
+          "tipoIntegracao": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "enderecoApi": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "ativa": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "nomeSistema",
+          "tipoIntegracao"
+        ]
+      },
+      "IntegracaoSaida": {
+        "type": "object",
+        "properties": {
+          "idIntegracao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomeSistema": {
+            "type": "string"
+          },
+          "tipoIntegracao": {
+            "type": "string"
+          },
+          "enderecoApi": {
+            "type": "string"
+          },
+          "ativa": {
+            "type": "boolean"
+          },
+          "dataCadastro": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "InstituicaoEntrada": {
+        "type": "object",
+        "properties": {
+          "nomeInstituicao": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 0
+          },
+          "cnpjInstituicao": {
+            "type": "string",
+            "maxLength": 18,
+            "minLength": 0
+          },
+          "emailInstituicao": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 150,
+            "minLength": 0
+          },
+          "telefoneInstituicao": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "cnpjInstituicao",
+          "emailInstituicao",
+          "nomeInstituicao",
+          "telefoneInstituicao"
+        ]
+      },
+      "Instituicao": {
+        "type": "object",
+        "properties": {
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomeInstituicao": {
+            "type": "string"
+          },
+          "cnpjInstituicao": {
+            "type": "string"
+          },
+          "emailInstituicao": {
+            "type": "string"
+          },
+          "telefoneInstituicao": {
+            "type": "string"
+          },
+          "dataCadastroInstituicao": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "FrequenciaEntrada": {
+        "type": "object",
+        "properties": {
+          "idAula": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "idMatricula": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "statusFrequencia": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 0,
+            "pattern": "PRESENTE|FALTA|JUSTIFICADA|FALTA_JUSTIFICADA"
+          },
+          "justificativa": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "idAula",
+          "idMatricula",
+          "statusFrequencia"
+        ]
+      },
+      "FrequenciaSaida": {
+        "type": "object",
+        "properties": {
+          "idFrequencia": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idAula": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idMatricula": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "statusFrequencia": {
+            "type": "string"
+          },
+          "justificativa": {
+            "type": "string"
+          },
+          "registradoPor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dataRegistro": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "DisciplinaEntrada": {
+        "type": "object",
+        "properties": {
+          "nomeDisciplina": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "descricao": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "nomeDisciplina"
+        ]
+      },
+      "DisciplinaSaida": {
+        "type": "object",
+        "properties": {
+          "idDisciplina": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomeDisciplina": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          }
+        }
+      },
+      "ConfiguracaoFrequenciaEntrada": {
+        "type": "object",
+        "properties": {
+          "limitePercentual": {
+            "type": "number",
+            "maximum": 100,
+            "minimum": 0
+          },
+          "aulasMinimas": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "considerarJustificadas": {
+            "type": "boolean"
+          },
+          "ativa": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ConfiguracaoFrequenciaSaida": {
+        "type": "object",
+        "properties": {
+          "idConfiguracao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "limitePercentual": {
+            "type": "number"
+          },
+          "aulasMinimas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "considerarJustificadas": {
+            "type": "boolean"
+          },
+          "ativa": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AlunoEntrada": {
+        "type": "object",
+        "properties": {
+          "idUsuario": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "codigoExterno": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "nome": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 0
+          },
+          "dataNascimento": {
+            "type": "string",
+            "format": "date"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 150,
+            "minLength": 0
+          },
+          "ativo": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "nome"
+        ]
+      },
+      "AlunoSaida": {
+        "type": "object",
+        "properties": {
+          "idAluno": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idUsuario": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "codigoExterno": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "dataNascimento": {
+            "type": "string",
+            "format": "date"
+          },
+          "email": {
+            "type": "string"
+          },
+          "ativo": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AlunoResponsavelEntrada": {
+        "type": "object",
+        "properties": {
+          "idAluno": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "idResponsavel": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "parentesco": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "recebeNotificacao": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "idAluno",
+          "idResponsavel"
+        ]
+      },
+      "AlunoResponsavelSaida": {
+        "type": "object",
+        "properties": {
+          "idAlunoResponsavel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idAluno": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idResponsavel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "parentesco": {
+            "type": "string"
+          },
+          "recebeNotificacao": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CadastroUsuarioDTO": {
+        "type": "object",
+        "properties": {
+          "nomeUsuario": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 0
+          },
+          "emailUsuario": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 150,
+            "minLength": 0
+          },
+          "senha": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 8
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idPerfil": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "emailUsuario",
+          "idInstituicao",
+          "idPerfil",
+          "nomeUsuario",
+          "senha"
+        ]
+      },
+      "UsuarioRespostaDTO": {
+        "type": "object",
+        "properties": {
+          "idUsuario": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomeUsuario": {
+            "type": "string"
+          },
+          "emailUsuario": {
+            "type": "string"
+          },
+          "ativo": {
+            "type": "boolean"
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idPerfil": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Vinculo": {
+        "type": "object",
+        "properties": {
+          "idUsuario": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idPerfil": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "idPerfil",
+          "idUsuario"
+        ]
+      },
+      "SincronizacaoEntrada": {
+        "type": "object",
+        "properties": {
+          "idIntegracao": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "tipoOperacao": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "idIntegracao",
+          "tipoOperacao"
+        ]
+      },
+      "SincronizacaoSaida": {
+        "type": "object",
+        "properties": {
+          "idSincronizacao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idIntegracao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tipoOperacao": {
+            "type": "string"
+          },
+          "statusSincronizacao": {
+            "type": "string"
+          },
+          "dataInicio": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dataFim": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "quantidadeRegistros": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mensagemErro": {
+            "type": "string"
+          }
+        }
+      },
+      "RegistroPedagogicoEntrada": {
+        "type": "object",
+        "properties": {
+          "idAluno": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "idProfessor": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "tipoRegistro": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "descricao": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "descricao",
+          "idAluno",
+          "idProfessor"
+        ]
+      },
+      "RegistroPedagogicoSaida": {
+        "type": "object",
+        "properties": {
+          "idRegistro": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idAluno": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idProfessor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tipoRegistro": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "dataRegistro": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "AvaliacaoEntrada": {
+        "type": "object",
+        "properties": {
+          "idTurmaProfessor": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "titulo": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 0
+          },
+          "tipo": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "dataAvaliacao": {
+            "type": "string",
+            "format": "date"
+          },
+          "valorMaximo": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "idTurmaProfessor",
+          "titulo"
+        ]
+      },
+      "AvaliacaoSaida": {
+        "type": "object",
+        "properties": {
+          "idAvaliacao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idTurmaProfessor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "dataAvaliacao": {
+            "type": "string",
+            "format": "date"
+          },
+          "valorMaximo": {
+            "type": "number"
+          }
+        }
+      },
+      "LoginDTO": {
+        "type": "object",
+        "properties": {
+          "emailUsuario": {
+            "type": "string",
+            "format": "email",
+            "minLength": 1
+          },
+          "senha": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "emailUsuario",
+          "idInstituicao",
+          "senha"
+        ]
+      },
+      "LoginRespostaDTO": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string"
+          },
+          "idUsuario": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomeUsuario": {
+            "type": "string"
+          },
+          "emailUsuario": {
+            "type": "string"
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idPerfil": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomePerfil": {
+            "type": "string"
+          }
+        }
+      },
+      "AulaEntrada": {
+        "type": "object",
+        "properties": {
+          "idTurmaProfessor": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "dataAula": {
+            "type": "string",
+            "format": "date"
+          },
+          "numeroAula": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "conteudo": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "observacao": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataAula",
+          "idTurmaProfessor"
+        ]
+      },
+      "AulaSaida": {
+        "type": "object",
+        "properties": {
+          "idAula": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idTurmaProfessor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dataAula": {
+            "type": "string",
+            "format": "date"
+          },
+          "numeroAula": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "conteudo": {
+            "type": "string"
+          },
+          "observacao": {
+            "type": "string"
+          }
+        }
+      },
+      "TurmaProfessorEntrada": {
+        "type": "object",
+        "properties": {
+          "idProfessor": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "idTurma": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "idDisciplina": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "dataAtribuicao": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "idDisciplina",
+          "idProfessor",
+          "idTurma"
+        ]
+      },
+      "TurmaProfessorSaida": {
+        "type": "object",
+        "properties": {
+          "idTurmaProfessor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idProfessor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idTurma": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idDisciplina": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dataAtribuicao": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "Periodo": {
+        "type": "object",
+        "properties": {
+          "idAluno": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "inicio": {
+            "type": "string",
+            "format": "date"
+          },
+          "fim": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "fim",
+          "idAluno",
+          "inicio"
+        ]
+      },
+      "CadastroAcompanhamentoDTO": {
+        "type": "object",
+        "properties": {
+          "idAluno": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idResponsavel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "titulo": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 0
+          },
+          "descricao": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prioridade": {
+            "type": "string"
+          },
+          "dataInicio": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "dataInicio",
+          "descricao",
+          "idAluno",
+          "titulo"
+        ]
+      },
+      "AcompanhamentoRespostaDTO": {
+        "type": "object",
+        "properties": {
+          "idAcompanhamento": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idAluno": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idResponsavel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "criadoPor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "prioridade": {
+            "type": "string"
+          },
+          "statusAcompanhamento": {
+            "type": "string"
+          },
+          "dataInicio": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataEncerramento": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "Intervencao": {
+        "type": "object",
+        "properties": {
+          "descricao": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "descricao"
+        ]
+      },
+      "PerfilUsuario": {
+        "type": "object",
+        "properties": {
+          "idPerfil": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "idPerfil"
+        ]
+      },
+      "Ativacao": {
+        "type": "object",
+        "properties": {
+          "ativo": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ativo"
+        ]
+      },
+      "Finalizacao": {
+        "type": "object",
+        "properties": {
+          "quantidadeRegistros": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "mensagemErro": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "quantidadeRegistros"
+        ]
+      },
+      "Entrega": {
+        "type": "object",
+        "properties": {
+          "sucesso": {
+            "type": "boolean"
+          },
+          "mensagemErro": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "sucesso"
+        ]
+      },
+      "Titular": {
+        "type": "object",
+        "properties": {
+          "idAcompanhamento": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "idAcompanhamento"
+        ]
+      },
+      "Andamento": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "pattern": "ABERTO|EM_ANDAMENTO|ENCERRADO"
+          },
+          "prioridade": {
+            "type": "string",
+            "pattern": "BAIXA|NORMAL|MEDIA|ALTA|CRITICA"
+          },
+          "idResponsavel": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Perfil": {
+        "type": "object",
+        "properties": {
+          "idPerfil": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomePerfil": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          }
+        }
+      },
+      "AlertaDestinatarioSaida": {
+        "type": "object",
+        "properties": {
+          "idAlertaDestinatario": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idAlerta": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idUsuario": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idResponsavel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "canal": {
+            "type": "string"
+          },
+          "statusEnvio": {
+            "type": "string"
+          },
+          "dataEnvio": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dataVisualizacao": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "mensagemErro": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "mensagem": {
+            "type": "string"
+          }
+        }
+      },
+      "AlertaSaida": {
+        "type": "object",
+        "properties": {
+          "idAlerta": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idInstituicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idAluno": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idRegra": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idAcompanhamento": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "mensagem": {
+            "type": "string"
+          },
+          "tipoAlerta": {
+            "type": "string"
+          },
+          "prioridade": {
+            "type": "string"
+          },
+          "statusAlerta": {
+            "type": "string"
+          },
+          "percentualFaltas": {
+            "type": "number"
+          },
+          "limiteAplicado": {
+            "type": "number"
+          },
+          "periodoInicio": {
+            "type": "string",
+            "format": "date"
+          },
+          "periodoFim": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataCriacao": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dataResolucao": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "exigeAvaliacaoInstitucional": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "jwt": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
